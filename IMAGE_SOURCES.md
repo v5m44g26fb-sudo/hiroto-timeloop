@@ -29,6 +29,9 @@
 | `assets/nao/2023/ranking-close.jpg` | 2023・順位発表の夜 近接カット | 2023年版プロフィール |
 | `assets/nao/2023/konbini-night.jpg` | 2023・コンビニの夜（三角キンパと窓の外） | 2023年版プロフィール |
 | `assets/nao/2023/nxd-night.jpg` | NXD期・夜の練習室 | 2023年版プロフィール |
+| `assets/nao/2023/stage-duo.jpg` | 2023（周B）・二人のステージ（客席からの後ろ姿、人物特定なし） | テキストのみで生成 |
+| `assets/nao/2023/nxd-daily.jpg` | NXD期・夕方の路地を歩く二人（後ろ姿、人物特定なし） | テキストのみで生成 |
+| `assets/nao/common/stream-song.jpg` | 現在・歌枠の手元（ギターとコンデンサーマイク、人物特定なし） | テキストのみで生成 |
 | `assets/nao/2021/*.jpg` | 2021・創造営編カット（練習／日常／ステージ） | 2021年版プロフィール |
 | `assets/nao/2023/*.jpg` | 2023・ボイプラ編カット（練習／日常／ステージ／チッケム） | 2023年版プロフィール |
 | `assets/nao/common/audience-back.jpg` | 0周目差分演出用・客席の後ろ姿（人物特定なし） | テキストのみで生成 |
