@@ -28,6 +28,7 @@
 | `assets/nao/2021/ranking-close.jpg` | 2021・ファイナルの夜 近接カット | 2021年版プロフィール |
 | `assets/nao/2021/shop-night.jpg` | 2021・売店の夜（プリンのカップ） | 2021年版プロフィール |
 | `assets/nao/2023/ranking-close.jpg` | 2023・順位発表の夜 近接カット | 2023年版プロフィール |
+| `assets/nao/2023/fancam-close.jpg` / `fancam2.jpg` | 2023・ファンカム（TikTok投稿・場面カット） | v353（2026-12-18）で作り替え：旧版は髪型（短い黒髪）と顔立ちが現行標準（2026-11-28 新標準＝男版B）とずれていたため、現行画像＋ `standard-final.jpg` を参照に内蔵生成で再生成。ほくろなし。候補は `hidden_files/audit/gen-v353/` に保管 |
 | `assets/nao/2023/konbini-night.jpg` | 2023・コンビニの夜（三角キンパと窓の外） | 2023年版プロフィール |
 | `assets/nao/2023/nxd-night.jpg` | NXD期・夜の練習室 | 2023年版プロフィール |
 | `assets/nao/2023/stage-duo.jpg` | 2023（周B）・二人のステージ（客席からの後ろ姿、人物特定なし） | テキストのみで生成 |
