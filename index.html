@@ -1352,7 +1352,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const VER="v369";
+const VER="v370";
 /* ============ state ============ */
 const DEF={idx:0,maxIdx:0,started:false,consented:false,soundOn:true,
  g:{iwakan:0,bare:0,todoita:0,uta:8,dance:4,ishi:50},
@@ -3444,7 +3444,17 @@ const VOICE={
  '……終わりは、俺が決める。……まだ、歌うわ':'assets/voice/v04.mp3',
  '……やっと、見つけた':'assets/voice/v05.mp3',
  '……あの時の練習生は、君か':'assets/voice/v06.mp3',
- '……今日、見てくれてる？':'assets/voice/v07.mp3'};
+ '……今日、見てくれてる？':'assets/voice/v07.mp3',
+ /* v370: voice expansion to the remaining key lines (same irodori pipeline, transcription-checked) */
+ '俺の中に、2019年が二つある。お前のいない方と、いる方と':'assets/voice/v08.mp3',
+ 'お前、1周目にはおらんかった':'assets/voice/v09.mp3',
+ '俺、戻ってきた時、全部思い出したんや。2026年に戻ったとこまで、一気に':'assets/voice/v10.mp3',
+ 'ほな、決めよう。これを、最後の周回にしよう':'assets/voice/v11.mp3',
+ '番組が全部終わって、2026年に戻ったら、もう戻らん。……普通に生きよう。俺も、お前も':'assets/voice/v12.mp3',
+ '……置いていかんといてや':'assets/voice/v13.mp3',
+ '……この先も、隣におってや':'assets/voice/v14.mp3',
+ '……三度とも、隣におったのは、お前だけや':'assets/voice/v15.mp3',
+ '……今度は、画面越しやなくて。……ちゃんと、会いたい':'assets/voice/v16.mp3'};
 let _vAudio=null;
 function playVoice(f){try{if(_vAudio)_vAudio.pause();_vAudio=new Audio(f);const p=_vAudio.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}}
 function lineHTML(it){
