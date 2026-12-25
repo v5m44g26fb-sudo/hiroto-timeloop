@@ -1352,7 +1352,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const VER="v367";
+const VER="v368";
 /* ============ state ============ */
 const DEF={idx:0,maxIdx:0,started:false,consented:false,soundOn:true,
  g:{iwakan:0,bare:0,todoita:0,uta:8,dance:4,ishi:50},
@@ -1387,13 +1387,13 @@ function save(){try{localStorage.setItem("tlSaveV2",JSON.stringify(S));}catch(e)
 const ROSTER=[
  {nm:"三浦渚央",meta:"高3・ダンス未経験に近い",img:"assets/nao/2019/profile-card.jpg",me:true},
  {nm:"井汲大翔",meta:"高2・ダンス未経験",img:"assets/hiroto/hiroto.jpg",hiroto:true},
- {nm:"河野純喜",meta:"練習生",img:"assets/cast2019/junki.jpg",cls:"A",sp:"歌",memo:"歌唱力で引っ張るタイプ。高音の伸びが、合宿でも目立っていた。"},
+ {nm:"河野純喜",meta:"練習生",img:"assets/cast2019/junki.jpg",cls:"B",sp:"歌",memo:"歌唱力で引っ張るタイプ。高音の伸びが、合宿でも目立っていた。"},
  {nm:"川尻蓮",meta:"練習生",img:"assets/cast2019/ren.jpg",cls:"A",sp:"ダンス",memo:"プロ級のダンススキル。振付の飲み込みが誰より早い。"},
  {nm:"白岩瑠姫",meta:"練習生",img:"assets/cast2019/ruki.jpg",cls:"B",sp:"表現・ビジュアル",memo:"元アイドル経験者。カメラの前での表情管理が、最初から完成していた。"},
- {nm:"大平祥生",meta:"練習生",img:"assets/cast2019/ohira.jpg",cls:"A",sp:"ダンス",memo:"ダンス歴が長く、基礎がぶれない。努力家として知られる。"},
- {nm:"鶴房汐恩",meta:"練習生",img:"assets/cast2019/shion.jpg",cls:"B",sp:"ラップ",memo:"ラップとキャラクターで場を掴む。ムードメーカーの一面も。"},
- {nm:"佐藤景瑚",meta:"練習生",img:"assets/cast2019/keigo.jpg",cls:"B",sp:"ダンス",memo:"場を和ませる明るさと、意外な身体能力の高さ。"},
- {nm:"金城碧海",meta:"練習生",img:"assets/cast2019/sukai.jpg",cls:"B",sp:"歌",memo:"歌とダンスのバランス型。合宿の空気を穏やかにする人。"},
+ {nm:"大平祥生",meta:"練習生",img:"assets/cast2019/ohira.jpg",cls:"B",sp:"ダンス",memo:"ダンス歴が長く、基礎がぶれない。努力家として知られる。"},
+ {nm:"鶴房汐恩",meta:"練習生",img:"assets/cast2019/shion.jpg",cls:"A",sp:"ラップ",memo:"ラップとキャラクターで場を掴む。ムードメーカーの一面も。"},
+ {nm:"佐藤景瑚",meta:"練習生",img:"assets/cast2019/keigo.jpg",cls:"A",sp:"ダンス",memo:"場を和ませる明るさと、意外な身体能力の高さ。"},
+ {nm:"金城碧海",meta:"練習生",img:"assets/cast2019/sukai.jpg",cls:"F",sp:"歌",memo:"歌とダンスのバランス型。合宿の空気を穏やかにする人。"},
  {nm:"豆原一成",meta:"練習生",img:"assets/cast2019/issei.jpg",cls:"A",sp:"ダンス",memo:"最年少でファイナルのセンターに立った人。キッズダンスの講師経験もある、実力派の末っ子。"},
  {nm:"川西拓実",meta:"練習生",img:"assets/cast2019/takumi.jpg",cls:"A",sp:"ダンス",memo:"未経験から這い上がった天才肌。再評価でAクラスに上がり、最後まで上位にいた。"},
  {nm:"木全翔也",meta:"練習生",img:"assets/cast2019/shoya.jpg",cls:"A",sp:"ダンス",memo:"Aクラスを守り抜いた実力と、独特のキャラクター。知るほど惹かれる人。"},
@@ -1412,12 +1412,12 @@ const ROSTER21=[
  {nm:"赞多（サンタ）",meta:"日本・学員",img:"assets/cast2021/santa.jpg",cls:"A",sp:"ダンス",memo:"ダンスの世界大会で優勝経験。技術は学員の中でも突出していた。"},
  {nm:"力丸（リキマル）",meta:"日本・学員",img:"assets/cast2021/rikimaru.jpg",cls:"A",sp:"ダンス・振付",memo:"振付師としても活動。教える側に回ることも多かった。"},
  {nm:"米卡（ミカ）",meta:"アメリカ・学員",img:"assets/cast2021/mika.jpg",cls:"A",sp:"歌",memo:"ハワイ出身の歌い手。英語詞の表現力が武器。"},
- {nm:"高卿塵（ナイン）",meta:"タイ・学員",img:"assets/cast2021/nine.jpg",cls:"A",sp:"歌",memo:"タイ出身。オペラ仕込みの歌声と、穏やかな人柄。"},
- {nm:"林墨（リンモー）",meta:"中国・学員",img:"assets/cast2021/linmo.jpg",cls:"B",sp:"歌",memo:"歌って踊れるバラエティ枠。場の空気を読むのが速い。"},
+ {nm:"高卿塵（ナイン）",meta:"タイ・学員",img:"assets/cast2021/nine.jpg",cls:"B",sp:"歌",memo:"タイ出身。オペラ仕込みの歌声と、穏やかな人柄。"},
+ {nm:"林墨（リンモー）",meta:"中国・学員",img:"assets/cast2021/linmo.jpg",cls:"A",sp:"歌",memo:"歌って踊れるバラエティ枠。場の空気を読むのが速い。"},
  {nm:"伯遠（ボーユエン）",meta:"中国・学員",img:"assets/cast2021/boyuan.jpg",cls:"A",sp:"歌",memo:"最年長組のリーダー格。経験の長さが安定感になっていた。"},
- {nm:"張嘉元（ジャン・ジャーユエン）",meta:"中国・学員",img:"assets/cast2021/jiayuan.jpg",cls:"B",sp:"ギター・歌",memo:"ギターの弾き語りが持ち味。素朴なキャラクターで人気。"},
+ {nm:"張嘉元（ジャン・ジャーユエン）",meta:"中国・学員",img:"assets/cast2021/jiayuan.jpg",cls:"C",sp:"ギター・歌",memo:"ギターの弾き語りが持ち味。素朴なキャラクターで人気。"},
  {nm:"尹浩宇（パトリック）",meta:"タイ・学員",img:"assets/cast2021/patrick.jpg",cls:"A",sp:"歌",memo:"タイ出身。FクラスからAクラスまで駆け上がった努力家。中国語の伸びが、誰より話題になった。"},
- {nm:"周柯宇（ジョウ・クーユー）",meta:"中国・学員",img:"assets/cast2021/keyu.jpg",cls:"A",sp:"表現・ビジュアル",memo:"俳優経験のあるビジュアル枠。序盤からセンター候補として名前が挙がり続けた。"},
+ {nm:"周柯宇（ジョウ・クーユー）",meta:"中国・学員",img:"assets/cast2021/keyu.jpg",cls:"C",sp:"表現・ビジュアル",memo:"俳優経験のあるビジュアル枠。序盤からセンター候補として名前が挙がり続けた。"},
  {nm:"劉彰（AK）",meta:"中国・学員",img:"assets/cast2021/ak.jpg",cls:"B",sp:"ラップ",memo:"ラッパー。自分の言葉で書くスタイルを貫いて、最後の11人目に滑り込んだ。"}
 ];
 const MISSIONS21=[
@@ -1431,7 +1431,7 @@ const ROSTER23=[
  {nm:"井汲大翔",meta:"20歳・Gグループ",img:"assets/hiroto23/hiroto.jpg",hiroto:true},
  {nm:"ジャン・ハオ",meta:"Gグループ",img:"assets/cast2023/zhanghao.jpg",cls:"A",sp:"歌・バイオリン",memo:"バイオリン出身の音感。センターの座を最後まで守った人。"},
  {nm:"ソン・ハンビン",meta:"Kグループ",img:"assets/cast2023/hanbin.jpg",cls:"A",sp:"ダンス",memo:"ダンス講師の経験者。練習生全体を引っ張るリーダータイプ。"},
- {nm:"ソク・マシュー",meta:"Gグループ",img:"assets/cast2023/matthew.jpg",cls:"B",sp:"ラップ",memo:"カナダ出身。明るさと、ラップの緩急が持ち味。"},
+ {nm:"ソク・マシュー",meta:"Gグループ",img:"assets/cast2023/matthew.jpg",cls:"A",sp:"ラップ",memo:"カナダ出身。明るさと、ラップの緩急が持ち味。"},
  {nm:"キム・ジウン",meta:"Kグループ",img:"assets/cast2023/jiwoong.jpg",cls:"B",sp:"表現",memo:"最年長。俳優経験があり、表現の引き出しが多い。"},
  {nm:"ハン・ユジン",meta:"Kグループ",img:"assets/cast2023/yujin.jpg",cls:"B",sp:"ダンス",memo:"最年少。末っ子らしい無邪気さと、伸び続けるダンス。"},
  {nm:"パク・ゴヌク",meta:"Kグループ",img:"assets/cast2023/gunwook.jpg",cls:"A",sp:"ラップ",memo:"低音のラップと体格の迫力。ステージでの存在感が大きい。"},
@@ -1441,7 +1441,7 @@ const ROSTER23=[
  {nm:"ジェイ",meta:"Gグループ",img:"assets/cast2023/jay.jpg",cls:"A",sp:"歌",memo:"アメリカ出身のボーカル枠。ファイナル10位まで届いた、実力派の歌い手。"},
  {nm:"パク・ハンビン",meta:"Kグループ",img:"assets/cast2023/phanbin.jpg",cls:"A",sp:"ダンス",memo:"ダンスでチームを引っ張るリーダー格。ファイナルの11位まで残った。"},
  {nm:"ケイタ",meta:"Gグループ",img:"assets/cast2023/keita.jpg",cls:"A",sp:"ラップ・ダンス",memo:"唯一の日本人ファイナリスト。長い練習生期間で培った、オールラウンダーの実力。"},
- {nm:"イ・フェテク",meta:"Kグループ",img:"assets/cast2023/hoetaek.jpg",cls:"A",sp:"歌",memo:"PENTAGONとしてデビュー済みの人。ボーカルの柱として、練習生たちを支えた。"}
+ {nm:"イ・フェテク",meta:"Kグループ",img:"assets/cast2023/hoetaek.jpg",cls:"B",sp:"歌",memo:"PENTAGONとしてデビュー済みの人。ボーカルの柱として、練習生たちを支えた。"}
 ];
 const MISSIONS23=[
  {at:0,t:"スターレベルテスト",d:"自己評価と審査の星。彼は2スター、彼女は3スターだった。"},
