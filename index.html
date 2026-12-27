@@ -1140,6 +1140,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
       <p>主ルートでは、デビューできない結末は変わりません。でも、順位も、彼との毎日も、努力で動かせます。</p>
     </div>
     <button id="consent-btn">同意してはじめる</button>
+    <button id="consent-reset" class="ttl-reset" style="display:none">はじめから（収集は残ります）</button>
     <div class="ttl-tap">TAP TO START</div>
     <div class="ttl-ver" id="ttl-ver"></div>
   </div>
@@ -1155,6 +1156,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
   <div class="lk-time" id="lk-time">0:00</div>
   <div class="lk-era" id="lk-era">0周目 ― 現在</div>
   <div class="lk-chap" id="lk-chap"></div>
+  <button id="lk-reset" class="lk-reset" style="display:none">はじめから</button>
   <div id="lk-notes">
   <div class="lk-notif" id="lk-notif"><span class="lk-nic" id="lk-nic"><svg width="18" height="18" viewBox="0 0 24 24"><g fill="#fff"><circle cx="6.4" cy="8.8" r="1.04"/><circle cx="12" cy="7" r="1.16"/><circle cx="17.6" cy="8.8" r="1.04"/><path d="M5.6 17.6 4.6 9.8 9.2 13.2 12 8.6l2.8 4.6 4.6-3.4-1 7.8z"/><rect x="5.6" y="18.7" width="12.8" height="1.44" rx=".72"/></g></svg></span><div style="flex:1;min-width:0"><b id="lk-notif-app">番組アプリ</b><span id="lk-notif-t">PRODUCE 101 JAPAN の思い出が、通知で届きました。</span></div><span class="lk-when">今</span></div>
   <div id="lk-stack"></div>
@@ -1355,7 +1357,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const VER="v372";
+const VER="v373";
 /* ============ state ============ */
 const DEF={idx:0,maxIdx:0,started:false,consented:false,soundOn:true,
  g:{iwakan:0,bare:0,todoita:0,uta:8,dance:4,ishi:50},
@@ -1647,7 +1649,7 @@ N('荷造りを終えた夜。ロビーの端で、彼が一人、座ってい�
 D('hiroto','……俺、向いてないんですかね。ほんま'),
 N('ぽつりと落ちた言葉は、誰に向けたものでも、なかった。'),
 {k:'c',opts:[
- {t:'「向いてるかどうかは、続けた人しか分からんのよ」',fx:{ishi:10,todoita:1},setf:['ame19','kotoba19'],res:[D('nao','向いてるかどうかはな、続けた人にしか分からんのよ。……大翔の歌、俺は好きやけどな'),D('hiroto','……っ'),N('彼は何も言い返さなかった。帰り際、彼女は彼の荷物の上に、小さな飴を一つ、そっと置いた。――彼女なりの「ありがとう」だった。'),{k:'keep',t:'脱落の夜に彼女が彼の荷物に置いていった、小さな飴の包み紙。'}]},
+ {t:'「向いてるかどうかは、続けた人しか分からんのよ」',fx:{ishi:10,todoita:1},setf:['ame19','kotoba19'],res:[D('nao','向いてるかどうかはな、続けた人にしか分からんのよ。……大翔の歌、俺は好きやけどな'),D('hiroto','……っ'),N('彼は何も言い返さなかった。帰り際、彼女は彼の荷物の上に、小さな飴を一つ、そっと置いた。――言葉にできなかった「大丈夫」の代わりだった。'),{k:'keep',t:'脱落の夜に彼女が彼の荷物に置いていった、小さな飴の包み紙。'}]},
  {t:'「またどこかで会おう」と、だけ言う',fx:{ishi:4},setf:'kotoba19',res:[D('nao','……また。……どこかで、会おうな'),D('hiroto','……はい。……ありがとう、ございました'),N('彼は深く頭を下げた。それが、この時代での、最後の会話になった。') ]},
  {t:'言葉が出なくて、その場を離れる',fx:{ishi:-12},res:[N('彼女は、声をかけられなかった。その背中を、最後まで見送ることも、できなかった。'),M('（……これで、よかったんか。私）')]}
 ]},
@@ -1658,7 +1660,7 @@ N('ぽつりと落ちた言葉は、誰に向けたものでも、なかった�
  M('（……気のせい、か。……たぶん、気のせい）'),
  D('hiroto','……また、どこかで、な')
 ]},
-{k:'flagGate',f:'kotoba19',hi:[{k:'diff',t:'0周目：彼の脱落は「結果」だけで終わった → この周：彼の「続ける理由」の側に、彼女の言葉が残った。'}],lo:[{k:'diff',t:'0周目：彼の脱落は「結果」だけで終わった → この周：彼女は言葉をかけられなかった。それでも、同じ部屋で見送った時間は残った。'}]},
+{k:'flagGate',f:'kotoba19',hi:[{k:'diff',t:'0周目：彼の脱落は「結果」だけで終わった → この周：彼の「続ける理由」の側に、彼女の言葉が残った。'}],lo:[{k:'diff',t:'0周目：彼の脱落は「結果」だけで終わった → この周：彼女は言葉をかけられなかった。残ったのは、同じ部屋で過ごした、最後の時間だけだった。'}]},
 {k:'endA'},
 {k:'sys',t:'― その夜、彼女は夢を見た。2026年の、自分の部屋の夢を ―'},
 {k:'chap',title:'現在インタールード 1',sub:'2026年、小さく変わった現在',era:'現在インタールード ― 2026',wdate:'2026年・少しだけ違う現在',lock:'2026年 ― 現在'},
@@ -1738,7 +1740,7 @@ N('井汲大翔。18歳。2019年の合宿から数えて、2年目の隣だっ�
 N('初回のステージ評価が近づく。練習室は各国の言葉が飛び交い、熱気で曇っていた。'),
 N('彼女の動きは、2019年の頃より明らかに良くなっていた。何度も繰り返した練習は、裏切らない。ただ、彼の方は――慣れない中国語のカウントに、少し遅れてしまう場面が、目立った。'),
 {k:'c',opts:[
- {t:'カウントを日本語で小さく添えて、一緒に練習する',fx:{todoita:1,dance:2},helpA:1,helpE:'21A',res:[D('nao','……いち、に、さん、で入るとこ。俺も最初、迷ったで'),D('hiroto','……助かります。……あれ、なんで分かったんですか。俺が詰まる場所'),D('nao','勘。……顔に、書いてる'),{k:'flagGate',f:'kan19',hi:[D('hiroto','……2019でも、同じこと、言うてくれたな'),{k:'ledger',t:'創造営の練習室：言葉の壁の手前で、彼に届いた小さな補助。2019年の「勘。顔に書いてる」が、この時代でも、形を変えて届いた。'}],lo:[D('hiroto','……勘、ね。……助かります'),{k:'ledger',t:'創造営の練習室：言葉の壁の手前で、彼に届いた小さな補助。'}]}]},
+ {t:'カウントを日本語で小さく添えて、一緒に練習する',fx:{todoita:1,dance:2},helpA:1,helpE:'21A',res:[D('nao','……いち、に、さん、で入るとこ。俺も最初、迷ったで'),D('hiroto','……助かります。……あれ、なんで分かったんですか。俺が詰まる場所'),D('nao','勘。……顔に、書いてる'),{k:'flagGate',f:'kan19',hi:[D('hiroto','……2019でも、同じこと、言うてくれたな'),{k:'ledger',t:'創造営の練習室：言葉の壁の手前で、彼に届いた小さな補助。2019年の「勘。顔に書いてる」が、この時代でも、形を変えて届いた。'}],lo:[D('hiroto','……勘、ね。……当たってるけどな'),{k:'ledger',t:'創造営の練習室：言葉の壁の手前で、彼に届いた小さな補助。'}]}]},
  {t:'自分の練習に、集中する',fx:{dance:3},res:[N('彼女は自分の振りを磨いた。――彼のつまずきが、どうしても、耳に残ったけれど。') ]},
  {t:'通訳の学員を、呼んでくる',fx:{todoita:1},res:[N('彼女は近くの学員に声をかけ、彼の質問を、通訳してもらった。直接ではない。でも、確かに橋は架かった。')]}
 ]},
@@ -1896,7 +1898,7 @@ SYS('スターレベルテスト ― 三浦渚央：3スター'),
 N('彼の番。自己評価はオールスター。だが審査の星は、2つだった。'),
 SYS('スターレベルテスト ― 井汲大翔：2スター（史実どおり）'),
 M('（評価と人気が、噛み合わない。それが彼のボイプラやった。……ここからが、しんどい番組になる）'),
-N('シグナルソング『Here I Am』のレッスン。振付が配られた、その場で――彼女の体は、三度目も、勝手に動いた。……が、サビの入り方で、足が止まった。改訂されたパートで、彼女の体は「前の版」の振りを、踊りかけていた。'),
+N('シグナルソング『Here I Am』のレッスン初日。新しい振付のはずなのに、彼女の体は三度目も先に動いた。……が、サビの入り方で、足が止まった。改訂されたパートで、彼女の体は「前の版」の振りを、踊りかけていた。'),
 D('other','……お前、途中まで完璧やのに、なんで最後だけ変な振りするん？'),
 {k:'fx',fx:{iwakan:7}},
 {k:'chap',title:'グループバトル ― VERY NICE',sub:'彼のキリングパート',era:'大周回A ― 2023 / BOYS PLANET',wdate:'2023年・グループバトル',lock:'2023年 ― バトル',bgm:'verynice'},
@@ -2162,7 +2164,7 @@ N('作戦会議は、練習室の隅で開かれた。議題は一つ。ツカ�
 {k:'c',opts:[
  {t:'歌詞を「体で覚える」反復練習に付き合う',fx:{dance:2},res:[N('フレーズごとに振りと歌詞を結びつけ、何十回も繰り返した。彼は「体が覚えたら、頭が真っ白でも動く」と言った。'),{k:'fx',fx:{}}],effort:2},
  {t:'模擬本番を繰り返して、「緊張」に慣らす',fx:{ishi:3},res:[N('他の練習生に頼んで観客役をしてもらい、小さな本番を何度も作った。緊張する性質は消えなくても、程度は軽くできる。'),{k:'fx',fx:{}}],effort:2},
- {t:'周Aの応援を、もう一度届け直す',fx:{todoita:1},helpE:'19B',res:[N('交換ノートに、前の周と同じ一言を書いた。「見てる人は、見てる」。前の周で届いた応援は、次の周でも届け直す――それが、彼女の決めたルールだった。'),{k:'ledger',t:'（周Bで維持）交換ノートの一言を、もう一度届けた。今度は彼が、書いたのが彼女だと知った上で受け取った。'}],effort:1}
+ {t:'前の周の応援を、もう一度届け直す',fx:{todoita:1},helpE:'19B',res:[N('交換ノートに、前の周と同じ一言を書いた。「見てる人は、見てる」。前の周で届いた応援は、次の周でも届け直す――それが、彼女の決めたルールだった。'),{k:'ledger',t:'（周Bで維持）交換ノートの一言を、もう一度届けた。今度は彼が、書いたのが彼女だと知った上で受け取った。'}],effort:1}
 ]},
 {k:'c',opts:[
  {t:'夜の練習室で、最後の通し練習に付き合う',fx:{dance:2},helpE:'19B',res:[N('前夜。二人で最後の通しをした。彼は一度も止まらなかった。'),{k:'fx',fx:{}}],effort:2},
@@ -2285,7 +2287,7 @@ N('作戦の柱は2つ。彼の中国語のアピールを底上げすること�
 {k:'c',opts:[
  {t:'自己紹介と受け答えの中国語を、毎日30分みっちり練習する',fx:{uta:2},res:[N('「大家好，我是井汲大翔」。発音を直し、質問への返しを体に入れていく。彼は「言葉が届けば、人は見てくれる」と言った。')],effort21:2},
  {t:'ステージの立ち位置と表情を、二人で詰める',fx:{dance:2},res:[N('カメラの位置を確認し、彼の笑顔が一番届く角度を探した。言葉の代わりに、目線で語るステージにしていく。')],effort21:2},
- {t:'周Aの応援を、届け直す',fx:{todoita:1},helpE:'21B',res:[N('カウントの補助を、もう一度。彼は今度は、それが彼女だと知った上で受け取った。「……ありがとう。今度は分かってる」'),{k:'ledger',t:'（周Bで維持）創造営のカウント補助を届け直した。彼は書いた相手を知った上で受け取った。'}],effort21:1}
+ {t:'前の周の応援を、届け直す',fx:{todoita:1},helpE:'21B',res:[N('カウントの補助を、もう一度。彼は今度は、それが彼女だと知った上で受け取った。「……ありがとう。今度は分かってる」'),{k:'ledger',t:'（周Bで維持）創造営のカウント補助を届け直した。彼は書いた相手を知った上で受け取った。'}],effort21:1}
 ]},
 {k:'c',opts:[
  {t:'中国語の練習ノート作りを手伝う',fx:{},helpE:'21B',res:[N('彼はノートに、発音をカタカナで書き込んでいった。最後のページに、なぜか彼女の名前も練習で書いてあった。'),{k:'keep',t:'彼の中国語練習ノート。最後のページに、彼女の名前がカタカナで練習書きされている。'}],effort21:1},
@@ -2293,10 +2295,10 @@ N('作戦の柱は2つ。彼の中国語のアピールを底上げすること�
  {t:'「詰まっても止まるな」を、中国語でも伝える',fx:{ishi:3},res:[D('nao','“别停（止まるな）”。……詰まっても、歌は続く'),D('hiroto','……别停。……うん、覚えた')],effort21:1}
 ]},
 {k:'bg',img:'assets/nao/2021/stage.jpg',cap:'創造営2021 ― 周Bのステージ',bgm:'hiphop'},
-N('周Bのステージ。彼の中国語の自己紹介は、周Aより長く、はっきりしていた。観客の反応が、目に見えて変わった。言葉と言葉の間も、周Aより落ち着いていた。慌てて埋めようとしない「間」が、会場に届いていた。'),
+N('二度目のステージ。彼の中国語の自己紹介は、前の周より長く、はっきりしていた。観客の反応が、目に見えて変わった。言葉と言葉の間も、前の周より落ち着いていた。慌てて埋めようとしない「間」が、会場に届いていた。'),
 M('（結末は同じでも、景色は変えられる。……この時代でも）'),
 {k:'hisin',lines:[
- M('（自己紹介、周Aより長く言えた。……観客の顔が、変わった）'),
+ M('（自己紹介、前の周より長く言えた。……観客の顔が、変わった）'),
  M('（言葉が通じるって、こんな気持ちええんやな）'),
  M('（……ノートの最後のページ。名前、練習したのは内緒や）'),
  M('（そのうち、ちゃんと本人に言えるようになる）')
@@ -2501,7 +2503,7 @@ N('――2026年。なおの部屋。'),
 N('彼の経歴の骨格は、変わっていない。BOYS PLANET、21位前後の記録。デビューはしていない。それでも。'),
 N('彼の昔の投稿を遡った時、ボイプラ直後の短い投稿が、記憶と違っていた。'),
 D('other','「三つの番組とも、不思議なくらい隣にいてくれた子がいたんです。……今も、どこかで歌ってる気がします」'),
-M('（……この一文も、0周目には無かった）'),
+M('（……これも、0周目の彼には、無かった言葉や）'),
 N('彼女はスマホを閉じた。大周回Bの残りは、あと少し。番組のない日々。NXDの時間と、その先に待つ「最後の現在」だけだった。'),
 {k:'diff',t:'現在の差分：彼のボイプラ回顧の一文が変わった。「三つの番組とも、隣にいてくれた子」――手がかりは、3つの時代ぶん揃った。'},
 N('もう一つ、小さな変化。彼の配信の中で、彼が2019年の合宿の話をした。『今でも、そこだけ詰まるんです』。練習室の夜、水筒を床に置いて隣に立った彼が言った言い方が、そのまま返ってきた。0周目の彼の配信に、その一言は無かった。'),
@@ -2538,15 +2540,15 @@ M('（でも今度は、彼も覚えてる。延期の繰り返しも、契約�
 N('NXDのデビューは、大周回Aと同じように、何度も延期された。「来月こそ」という言葉が、練習室の空気を少しずつ重くしていった。'),
 N('延期がまた決まった夜。彼は練習室の隅で、静かに座っていた。その座り方は、周Aで見た、押しつぶされそうな背中とは違っていた。終わりの日付を知っている者の、数えるような静けさだった。'),
 {k:'c',opts:[
- {t:'帰り道を一緒に歩き、「歌は続いてる」と言う',fx:{ishi:8},res:[D('nao','事務所の都合と、大翔の歌は、別や。歌は続いてる'),D('hiroto','……うん。……続いてる、か'),N('彼は頷いた。大周回Aの同じ夜より、その頷きは少しだけ、確かだった。')]},
+ {t:'帰り道を一緒に歩き、「歌は続いてる」と言う',fx:{ishi:8},res:[D('nao','事務所の都合と、大翔の歌は、別や。歌は続いてる'),D('hiroto','うん。……続いてる、か'),N('彼は頷いた。大周回Aの同じ夜より、その頷きは少しだけ、確かだった。')]},
  {t:'また、彼の好きな甘いものを差し入れる',fx:{ishi:5,todoita:1},res:[N('大周回Aでも届けた、小さな差し入れ。彼は「……また、これ。覚えてるで」と言って笑った。'),{k:'ledger',t:'（周Bで維持）NXD期：デビュー延期の続く練習室へ、彼の好きな甘いものを届け直した。彼は覚えた上で受け取った。'}]},
- {t:'「事務所に掛け合おう」と踏み込む',fx:{ishi:3},res:[D('nao','このまま待つだけじゃ、時間がもったいない'),D('hiroto','……気持ちは嬉しい。でも、俺は歌う側やから。練習で返すわ'),N('彼女の前のめりさを、彼は静かに受け止めた。やるべきことは、分かっていた。')]}
+ {t:'「事務所に掛け合おう」と踏み込む',fx:{ishi:3},res:[D('nao','このまま待つだけじゃ、時間がもったいない'),D('hiroto','気持ちは嬉しい。でも、俺は歌う側やから。練習で返すわ'),N('彼女の前のめりさを、彼は静かに受け止めた。やるべきことは、分かっていた。')]}
 ]},
 N('別の夜。珍しく、彼が弱音を口にした。'),
-D('hiroto','……なあ。俺の「次」って、いつまで「次」なんやろな'),
+D('hiroto','なあ。俺の「次」って、いつまで「次」なんやろな'),
 {k:'c',opts:[
  {t:'最後まで、隣で聞く',fx:{ishi:6},res:[N('彼女は何も答えず、最後まで聞いた。答えの出ない問いに、答えの代わりに居場所を作る。それが、隣にいる者の仕事だった。')]},
- {t:'「最後の周回」の約束を、思い出させる',fx:{ishi:8},res:[D('nao','約束したやろ。2026年で、普通に生きるって。……その「普通」には、大翔の歌が入ってる'),D('hiroto','……っ。……そうやったな'),N('彼の目に、少しだけ光が戻った。約束は、未来で彼を待っているはずだった。')]},
+ {t:'「最後の周回」の約束を、思い出させる',fx:{ishi:8},res:[D('nao','約束したやろ。2026年で、普通に生きるって。……その「普通」には、大翔の歌が入ってる'),D('hiroto','……っ。そうやったな'),N('彼の目に、少しだけ光が戻った。約束は、未来で彼を待っているはずだった。')]},
  {t:'忙しさを理由に、その場を離れる',fx:{ishi:-14},res:[N('彼女は自分の練習を理由に、練習室を出た。彼の言葉は、扉の向こうに置き去りになった。――大周回Aの孤独が、そのまま再現されようとしていた。')]}
 ]},
 {k:'hisin',lines:[
@@ -2578,7 +2580,7 @@ N('知らせを受けた日の夕方。彼女は、彼の隣に立った。'),
  M('（……でも、並べへん。俺が決めるのは「終わるかどうか」や）'),
  M('（三つの時代を、一緒に越えてきた子が隣におる）'),
  M('（……その子の前で、終わる話はしたない）'),
- D('hiroto','……俺は、まだ歌うで')
+ D('hiroto','俺は、まだ歌うで')
 ]},
 {k:'nxdGate',th:45},
 /* ================= NXD期B・移籍の決断（継続ルート） ================= */
@@ -2658,10 +2660,10 @@ M('（……彼は、気づき始めてる）'),
  M('（偶然ちゃう。……見てる。この画面の向こう側で、見てる）'),
  D('hiroto','……今日、見てくれてる？')
 ]}],lo:[{k:'hisin',lines:[
- M('（……今、見覚えのある名前が、流れた気がした）'),
- M('（コメントの流れの中に、一瞬だけ）'),
- M('（確かめる前に、流れてしもた。……気のせい、か）'),
- M('（……いや。気のせいじゃ、ない気がする）')
+ M('（……今日は、あの子の気配、せえへんな）'),
+ M('（コメントは、いつも通り流れてる。……それだけや）'),
+ M('（……でも、もう一度だけ、昔の動画を見てみよう）'),
+ M('（2019年の、練習室の夜のやつを）')
 ]}]},
 {k:'chap',title:'特定',sub:'手がかりが、一本の線になる夜',era:'現在編 ― 2026',wdate:'2026年・配信の後',lock:'2026年 ― 現在',bgm:'finale'},
 {k:'bg',img:'assets/nao/common/room.jpg',cap:'配信の後 ― なおの部屋'},
@@ -2718,6 +2720,13 @@ const PCARD={"assets/nao/2019/profile-card.jpg":"assets/titlebg/pcard19.webp","a
 (function(){const _all=["assets/nao/2019/stage.jpg","assets/nao/2019/ranking-close.jpg","assets/nao/2021/stage.jpg","assets/nao/2021/profile-uniform-close.jpg","assets/nao/2023/stage.jpg","assets/nao/2023/profile-uniform-close.jpg","assets/nao/2023/nxd-night.jpg","assets/nao/common/stream.jpg"];let _first=_all[0];try{if(typeof S!=="undefined"&&S){if(S.trueEnd||S.finishedNXDB)_first="assets/nao/common/stream.jpg";else if(S.eraNow==="2021")_first="assets/nao/2021/stage.jpg";else if(S.eraNow==="nxd")_first="assets/nao/2023/nxd-night.jpg";else if(S.eraNow==="2023")_first="assets/nao/2023/stage.jpg";}}catch(e){}const _tb=s=>liteBg(s);_first=_tb(bvImg(_first));const list=[_first].concat(_all.filter(x=>x!==_first)).map(s=>_tb(bvImg(s)));const a=document.querySelector("#consent .ttl-bg"),b=document.querySelector("#consent .ttl-bg2");if(!a||!b)return;if(a.getAttribute("src")!==_first)a.src=_first;const _pre=()=>list.forEach(s=>{const i=new Image();i.src=s;});const _go=()=>{if("requestIdleCallback" in window)requestIdleCallback(_pre,{timeout:8000});else setTimeout(_pre,1500);};if(document.readyState==="complete")_go();else window.addEventListener("load",_go,{once:true});let ti=0;setInterval(()=>{const cs=document.querySelector("#consent");if(!cs||!cs.classList.contains("on"))return;ti=(ti+1)%list.length;const nxt=list[ti];if(b.classList.contains("show")){a.src=nxt;b.classList.remove("show");}else{b.src=nxt;b.classList.add("show");}},7000);})();
 /* ============ consent / lock ============ */
 $("#consent-btn").onclick=()=>{S.consented=true;S.started=true;save();sndStart();seNotif();enterLock();};
+/* v373: "start over" entrance. The reset that used to live in the removed settings
+   app is migrated here (title screen + lock screen) under the owner's permission
+   for this one function. The story save (tlSaveV2) is reset; the collection
+   (tlCollectV1 -- endings & keeps) is never touched. Two-tap confirm. */
+function tlRestart(){const _ns=JSON.parse(JSON.stringify(DEF));_ns.consented=true;_ns.started=true;_ns.soundOn=S.soundOn;try{localStorage.setItem("tlSaveV2",JSON.stringify(_ns));}catch(e){}location.reload();}
+function bindRestart(id){const b=$(id);if(!b)return;if(!(S.idx>0||S.maxIdx>0))return;b.style.display="";let armed=false,armT=null;b.onclick=e=>{e.stopPropagation();if(!armed){armed=true;const old=b.textContent;b.textContent="もう一度タップで本当に最初から（収集は残ります）";armT=setTimeout(()=>{armed=false;b.textContent=old;},3500);return;}clearTimeout(armT);tlRestart();};}
+bindRestart("#consent-reset");bindRestart("#lk-reset");
 function enterLock(){tick();const cur=SCRIPT[Math.min(S.idx,SCRIPT.length-1)];
  {const _lbg=document.querySelector(".lk-bg");if(_lbg){const _ls=S.customWall?bvImg(S.customWall):liteBg(bvImg((S.trueEnd||S.finishedNXDB)?"assets/nao/common/stream.jpg":!S.flags.leaped?"assets/nao/common/audience-back.jpg":S.eraNow==="2021"?"assets/nao/2021/stage.jpg":S.eraNow==="2023"?"assets/nao/2023/stage.jpg":S.eraNow==="nxd"?"assets/nao/2023/nxd-night.jpg":"assets/nao/2019/stage.jpg"));if(_lbg.getAttribute("src")!==_ls)_lbg.src=_ls;}}
  {const _nw=new Date();$("#lk-date").textContent=(_nw.getMonth()+1)+"月"+_nw.getDate()+"日（"+WD[_nw.getDay()]+"）";}
@@ -3158,7 +3167,10 @@ const X_REPLIES=[
   {who:"fan",name:"セウのひと",h:"@seu_hiroto",tm:"その夜",col:"#8a5fd6",tx:"泣いてるの、私だけじゃなかった。あの頃の全員だよね",lk:903,rp:19,rt:117},
   {who:"fan",name:"家族で応援",h:"@kazoku_pd",tm:"その夜",col:"#4aa564",tx:"家族で見てた2019年。あの夜、という言葉の重さ",lk:655,rp:11,rt:74}]}
 ];
-function xRepliesFor(p){for(const e of X_REPLIES){if(p.tx.includes(e.k))return e.rep;}return null;}
+const X_REPLIES_NOCMT=[
+ {who:"fan",name:"配信待機組",h:"@haishin_machi",tm:"配信の日",col:"#5b8c8a",tx:"今日の配信、最後の方、ずっとコメント欄を見てる気がした",lk:1211,rp:21,rt:168},
+ {who:"fan",name:"TL観測所",h:"@tl_kansoku",tm:"配信の日",col:"#666f7d",tx:"何かを探してるみたいだった。……そのあと上がった動画、見た？",lk:986,rp:14,rt:121}];
+function xRepliesFor(p){for(const e of X_REPLIES){if(p.tx.includes(e.k)){if(e.k==="「声に出して、一緒に」ってコメントした人"&&!(typeof S!=="undefined"&&S.flags&&S.flags.streamCmt))return X_REPLIES_NOCMT;return e.rep;}}return null;}
 const XIC_BM='<svg viewBox="0 0 24 24" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M6 3.5h12V21l-6-4.2L6 21z"/></svg>';
 const XIC_BM_ON='<svg viewBox="0 0 24 24" width="16" height="16"><path fill="#1d9bf0" d="M6 3.5h12V21l-6-4.2L6 21z"/></svg>';
 const XBmk=new Set();
@@ -3179,7 +3191,8 @@ function buildTimelineX(seg){const tl=$("#x-pane-tl");tl.innerHTML="";const list
  if(!list.length){tl.innerHTML=`<div style="padding:26px 18px;color:#536471;font-size:13.5px">この時代のポストは、まだありません。</div>`;return;}
  list.slice().reverse().forEach((x,ri)=>{tl.appendChild(postElX(x.p,ri===0));});
  const note=document.createElement("div");note.className="x-note";note.textContent="このタイムラインは物語の進行と時代に連動しています。いいね・リポストは端末内だけの反応で、記録には残りません。";tl.appendChild(note);}
-function buildTrendsX(seg){const w=$("#x-pane-trend");w.innerHTML="";const list=SNS_TRENDS[seg]||SNS_TRENDS.zero;
+function buildTrendsX(seg){const w=$("#x-pane-trend");w.innerHTML="";let list=SNS_TRENDS[seg]||SNS_TRENDS.zero;
+ if(seg==="now"&&!(typeof S!=="undefined"&&S.flags&&S.flags.streamCmt)){list=list.map(t=>t[0]==="「声に出して、一緒に」"?["「2019年の練習室の夜」","8,640件のポスト"]:t);}
  list.forEach((t,i)=>{const d=document.createElement("div");d.className="trend";d.title="タップで検索";d.addEventListener("click",()=>{const q=t[0].replace("#","");$("#x-q").value=q;doSearchX(q);});d.innerHTML=`<div class="cat">${i+1} ・ トレンド</div><div class="kw">${esc(t[0])}</div><div class="cnt">${esc(t[1])}</div>`;w.appendChild(d);});}
 function buildMentionsX(seg){const list=xSegPosts(seg).filter(x=>x.p.who==="naofan"||(x.p.who==="fan"&&x.p.tx.includes("渚央")));
  const em=$("#x-men-empty"),ml=$("#x-men-list");ml.innerHTML="";
@@ -3530,9 +3543,26 @@ const ENDMETA={
  bare:{t:"END ― 秘密バレIF",s:"男装バレ度が限界に達し、その時代で強制退場になった結末。距離の管理を変えれば、避けられる。",bg:"linear-gradient(150deg,#471a1a,#220c0c)"},
  debut19:{t:"IF END ― デビュー（2019）",s:"36位で終わるはずだった物語が、最後の椅子で覆った。JO1の11人に、二人の名前。放送の外側で積み重なった小さな手助けの全部が、この夜に実を結んだ。秘密を抱えたまま始まる、同じグループの隣同士の日々。",bg:"linear-gradient(150deg,#8a6d1f,#3a2c07 60%,#241a04)"},
  debut21:{t:"IF END ― デビュー（2021）",s:"カウントの声、中国語のノート、届け直した応援。言葉の壁の向こうで積んだ全部が、成団の夜を押し開けた。INTO1の11人に、二人の名前。期間の決まった日々を、彼女は隣で、大事に生きる。",bg:"linear-gradient(150deg,#8a6d1f,#3a2c07 60%,#241a04)"},
- debut23:{t:"IF END ― デビュー（2023）",s:"三度目の正直は、二人で掴んだものだった。ZB1の9人の椅子に、二人の名前が並ぶ。評価と人気の噛み合わなかった年月が、最後に噛み合った夜。秘密は胸の中、それでも隣は彼の隣。",bg:"linear-gradient(150deg,#8a6d1f,#3a2c07 60%,#241a04)"}};
+ debut23:{t:"IF END ― デビュー（2023）",s:"三度目の正直は、二人で掴んだものだった。ZB1の9人の椅子に、二人の名前が並ぶ。評価と人気の噛み合わなかった年月が、最後に噛み合った夜。秘密は胸の中。それでも、始まる日々は隣同士。",bg:"linear-gradient(150deg,#8a6d1f,#3a2c07 60%,#241a04)"}};
 function colGet(){try{const c=JSON.parse(localStorage.getItem("tlCollectV1")||"{}");const o=(c&&typeof c==="object"&&!Array.isArray(c))?c:{};return {ends:(o.ends&&typeof o.ends==="object"&&!Array.isArray(o.ends))?o.ends:{},keeps:Array.isArray(o.keeps)?o.keeps.filter(x=>typeof x==="string"):[]};}catch(e){return {ends:{},keeps:[]};}}
 function colSave(c){try{localStorage.setItem("tlCollectV1",JSON.stringify(c));}catch(e){}}
+/* v373: flag restore for pre-v372 saves. The choice flags (ame19 / kotoba19 / kan19 /
+   streamCmt) did not exist before v372, so a save carried over from an older build
+   would lose beats the player had already seen (e.g. the candy wrapper at TRUE END).
+   Where a trace of the choice survives in the save itself (keeps / backlog / ledger /
+   diffs / collection), the flag is restored from it. Anything without a trace stays
+   unchosen, and the save format itself is unchanged. */
+(function(){try{
+ if(!S||!S.flags)return;
+ const has=(arr,s)=>Array.isArray(arr)&&arr.some(x=>typeof x==="string"&&x.indexOf(s)>=0);
+ let dirty=false;
+ const colKeeps=colGet().keeps;
+ if(!S.flags.ame19&&(has(S.keeps,"飴の包み紙")||has(colKeeps,"飴の包み紙"))){S.flags.ame19=true;S.flags.kotoba19=true;dirty=true;}
+ if(!S.flags.kotoba19&&(has(S.diffs,"彼女の言葉が残った")||has(S.log,"続けた人にしか分からんのよ")||has(S.log,"どこかで、会おうな"))){S.flags.kotoba19=true;dirty=true;}
+ if(!S.flags.kan19&&(has(S.ledger,"2019年の「勘。顔に書いてる」が、この時代でも")||has(S.log,"2019でも、同じこと、言うてくれたな")||has(S.log,"か、勘。……顔に、書いてる"))){S.flags.kan19=true;dirty=true;}
+ if(!S.flags.streamCmt&&(has(S.log,"コメントが、流れの中に混ざる")||has(S.log,"コメント欄に流れた、あの夜の言葉"))){S.flags.streamCmt=true;dirty=true;}
+ if(dirty)save();
+}catch(e){}})();
 function colEnd(k){const c=colGet();if(!c.ends[k]){c.ends[k]=1;colSave(c);}}
 function flashRank(){if(typeof QUIET!=="undefined"&&QUIET)return;const f=document.querySelector("#flashfx");if(!f)return;f.classList.remove("go");void f.offsetWidth;f.classList.add("go");}
 function showEndCard(k){const m=ENDMETA[k];if(!m)return;const ec=document.querySelector("#endcard");if(!ec)return;ec.dataset.end=k;ec.style.background=m.bg;document.querySelector("#ec-title").textContent=m.t;document.querySelector("#ec-sub").textContent=m.s;ec.classList.remove("on");void ec.offsetWidth;ec.classList.add("on");sePop(1);}
@@ -3600,7 +3630,7 @@ function processItem(it){
   case 'endNXDB':S.finishedNXDB=true;S.flags.nxdDone=true;pushLog(`<div class="canon"><h3>大周回B ― 過去編・完</h3><div style="font-size:13px;line-height:1.8">彼は最大の岐路を越え、ソロデビューした現在が待っている。約束どおり、もう戻らない。<br>――残るは、2026年。現在編（フィナーレ）へ続く。</div></div>`);S.idx++;break;
   case 'flagGate':{const arr=S.flags[it.f]?it.hi:it.lo;let hasC=false;(arr||[]).forEach(x=>{if(x.k==='c')hasC=true;emitItem(x);});if(!hasC)S.idx++;break;}
   case 'finaleGate':{const enough=S.keeps.length>=3&&S.g.todoita>=9;
-   if(enough){pushLog(lineHTML(N(S.flags.streamCmt?'コメント欄に流れた、あの夜の言葉。――彼の中で、三つの時代の手がかりが、一本の線に繋がった。':'配信のコメント欄を遡る彼の指が、見覚えのある名前で止まった。――彼の中で、三つの時代の手がかりが、一本の線に繋がった。')));pushLog(lineHTML(D('hiroto','……やっと、見つけた')));pushLog(lineHTML(N('画面の向こうで、彼は確信した目をして、返事を待っていた。')));S.idx++;}
+   if(enough){pushLog(lineHTML(N(S.flags.streamCmt?'コメント欄に流れた、あの夜の言葉。――彼の中で、三つの時代の手がかりが、一本の線に繋がった。':'配信のコメント欄を遡る彼の指が、ふと止まった。――彼の中で、三つの時代の手がかりが、一本の線に繋がった。')));pushLog(lineHTML(D('hiroto','……やっと、見つけた')));pushLog(lineHTML(N('画面の向こうで、彼は確信した目をして、返事を待っていた。')));S.idx++;}
    else{S.normalEnd=true;colEnd('normal');showEndCard('normal');
     pushLog(lineHTML(N('配信の後、彼はコメント欄をゆっくり遡っていた。何かを探すようなスクロール。でも、手がかりはあと一歩のところで、確信に届かなかった。')));
     pushLog(lineHTML(D('hiroto','……どこかで、会った気がするんやけどな')));
@@ -3835,7 +3865,7 @@ function profDetailHTML(r,kind){const hero=r.me?(kind==="21"?"assets/nao/2021/pr
  if(r.me){const tr=[];if(kind==="19"){if(S.flags.ranked)tr.push(["最終順位（周A）","38位"]);if(S.flags.rankedB)tr.push(["最終順位（周B）","17位"]);}else if(kind==="21"){if(S.flags.ranked21)tr.push(["最終順位（周A）","18位"]);if(S.flags.ranked21B)tr.push(["最終順位（周B）","16位"]);}else{if(S.flags.ranked23)tr.push(["最終順位（周A）","22位"]);if(S.flags.ranked23B)tr.push(["最終順位（周B）","14位"]);}rows=(tr.length?`<div class="pd-sec">順位の記録</div><div class="pd-table">${tr.map(x=>`<div class="pd-tr"><span class="pl">${x[0]}</span><span class="pv">${x[1]}</span></div>`).join("")}</div>`:`<div class="pd-sec">順位の記録</div><div class="pd-none">順位発表はまだ行われていません。</div>`)+`<div class="pd-sec">スキル（周回で継承）</div><div class="pd-skill"><div class="pd-sk"><span class="sk-k">歌</span><span class="sk-bar"><i style="width:${Math.min(100,S.g.uta||0)}%"></i></span><span class="sk-v">${S.g.uta||0}</span></div><div class="pd-sk"><span class="sk-k">ダンス</span><span class="sk-bar"><i style="width:${Math.min(100,S.g.dance||0)}%"></i></span><span class="sk-v">${S.g.dance||0}</span></div></div>`;}
  if(!r.me&&!r.hiroto){const tr=[];if(r.cls)tr.push(["クラス",r.cls]);if(r.sp)tr.push(["得意分野",r.sp]);const H=(typeof RANK_HIST!=="undefined"?(RANK_HIST[kind]||[]):[]).find(h=>h[1]===r.nm);rows=(tr.length?`<div class="pd-table" style="margin-top:10px">${tr.map(x=>`<div class="pd-tr"><span class="pl">${x[0]}</span><span class="pv">${x[1]}</span></div>`).join("")}</div>`:"")+(H?`<div class="pd-sec">順位の記録</div><div class="pd-table"><div class="pd-tr"><span class="pl">最終順位（史実）</span><span class="pv">${H[0]}位 ― ${H[0]<=({"19":11,"21":11,"23":9}[kind]||11)?"デビュー組":"ファイナル進出"}</span></div></div>`:`<div class="pd-sec">順位の記録</div><div class="pd-none">この物語では、実在の結果を奪わない。</div>`);}
  return `<div class="pdetail"><div class="pd-hero"><img src="${hero}" alt=""${r.me&&kind==="21"?" class=\"hzA\"":r.hiroto&&kind==="19"?" class=\"hzB\"":""}>${r.me?`<span class="pd-chip me">自分</span>`:r.hiroto?`<span class="pd-chip hi">注目</span>`:""}<div class="pd-nm">${r.nm}${r.me?"（自分）":""}</div></div><div class="pd-rows"><div class="pd-row"><span class="k">区分</span><span class="v">${r.meta}</span></div><div class="pd-row"><span class="k">番組</span><span class="v">${eraNm}</span></div></div><div class="pd-sec">プロフィール</div><p class="pd-memo">${rosterMemo(r,kind)}</p>${rows}<button class="pd-close" id="pd-close">閉じる</button></div>`;}
-function rosterMemo(r,kind){if(r.me){return kind==="21"?"クラスは着実に上昇中。ビジュアル人気型は継続 ― 言葉の壁の時代でも、顔で覚えられる。最終順位は周A 18位／周B 16位（デビュー圏外）。":kind==="23"?"人気は上位圏、実力は中位。そのギャップが三度目の話題になる。本編ではデビュー圏の手前で止まる。最終順位は周A 22位／周B 14位（ファイナル到達）。":"クラス推移：初回D → ツカメ再評価でCへ上昇（歌詞も振付も、ファンとして完璧に知っていた）。ビジュアル人気型 ― ファンカムは実力以上に伸びる。最終順位は周A 38位／周B 17位（ファイナル到達・デビュー圏外）。";}if(r.hiroto){return kind==="21"?"RBW JAPANから派遣された3人のうちの1人。周Aの結果は15位（最低ライン）。本編では、デビューできない結末は変わらない。":kind==="23"?"3度目の挑戦。周Aの結果は21位（最低ライン）。評価と人気が噛み合わない、と言われた人。":"クラス推移：初回C → ツカメ再評価は、周Aでは歌詞が飛んでD降格・号泣（史実）。周Bでは二人で対策すれば変えられる。変えられない結果 ― 36位（周A）が最低ライン。";}return r.memo||"番組の公式名簿に載る練習生。実在の結果は、この物語では奪わない。";}
+function rosterMemo(r,kind){if(r.me){return kind==="21"?"クラスは着実に上昇中。ビジュアル人気型は継続 ― 言葉の壁の時代でも、顔で覚えられる。最終順位は18位（デビュー圏外）。":kind==="23"?"人気は上位圏、実力は中位。そのギャップが三度目の話題になる。本編ではデビュー圏の手前で止まる。最終順位は22位（デビュー圏外）。":"クラス推移：初回D → ツカメ再評価でCへ上昇（歌詞も振付も、ファンとして完璧に知っていた）。ビジュアル人気型 ― ファンカムは実力以上に伸びる。最終順位は38位（デビュー圏外）。";}if(r.hiroto){return kind==="21"?"RBW JAPANから派遣された3人のうちの1人。最終順位は15位。本編では、デビューできない結末は変わらない。":kind==="23"?"3度目の挑戦。最終順位は21位。評価と人気が噛み合わない、と言われた人。":"クラス推移：初回C → ツカメ再評価は、歌詞が飛んでD降格・号泣（史実）。最終順位は36位。";}return r.memo||"番組の公式名簿に載る練習生。実在の結果は、この物語では奪わない。";}
 function pdOpen(r,kind){const l=$("#pd-layer");if(!l||!r)return;const eraNm=kind==="21"?"CHUANG 2021":kind==="23"?"BOYS PLANET":"PRODUCE 101 JAPAN";l.innerHTML=`<div class="pdl-head"><button class="pdl-back" id="pdl-back" aria-label="戻る"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M14.5 5 8 12l6.5 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><div class="pdl-t">プロフィール</div><div class="pdl-s">${eraNm} ― 練習生名簿</div></div></div><div class="pdl-body">${profDetailHTML(r,kind)}</div>`;l.classList.add("on");const bd=l.querySelector(".pdl-body");if(bd)bd.scrollTop=0;const bk=$("#pdl-back");if(bk)bk.onclick=()=>{seTap(1);pdClose();};const pc=l.querySelector("#pd-close");if(pc)pc.onclick=()=>{seTap(1);pdClose();};}
 function pdClose(){const l=$("#pd-layer");if(l)l.classList.remove("on");rosterSel=-1;}
 function voteEraState(era){
@@ -4019,11 +4049,11 @@ const TALK_THREADS={
 const TALK_MSGS=[
  {th:"pd",at:47,from:"運営スタッフ",p:"明日の集合は7時です。レベル分け評価の結果は掲示板で確認してください。",d:"2019/9/3",tm:"21:04"},
  {th:"pd",at:60,from:"運営スタッフ",p:"再評価に向けて、練習室の開放を23時まで延長します。体調管理は各自で徹底してください。",d:"2019/9/10",tm:"18:02"},
- {th:"pd",at:75,from:"河野純喜",p:"レベル分け、おつかれさまでした！　クラス分けは始まりの合図みたいなもんです。ここから、みんなで上がっていきましょう！",d:"2019/9/20",tm:"22:15"},
+ {th:"pd",at:75,from:"河野純喜",p:"レベル分け、終わったなー！　クラスは始まりの合図みたいなもんや。ここから、みんなで上がっていきましょう！",d:"2019/9/20",tm:"22:15"},
  {th:"pd",at:95,from:"川尻蓮",p:"グループバトルの振付、詰まった所があったら聞いてください。教えられる範囲は教えます",d:"2019/10/5",tm:"21:40"},
- {th:"pd",flag:"ranked",from:"白岩瑠姫",p:"みんな、お疲れさまでした。残った人もそうじゃない人も、同じ合宿で過ごした仲間です。またどこかで",d:"2019/11/10",tm:"20:03"},
+ {th:"pd",flag:"ranked",from:"白岩瑠姫",p:"結果が出ましたね。残った人も、そうじゃない人も、同じ合宿で過ごした仲間です。またどこかで会いましょう",d:"2019/11/10",tm:"20:03"},
  {th:"hiroto",at:75,img:"assets/hiroto/hiroto.jpg",p:"……今日の練習、ありがとうございました",d:"2019/9/20",tm:"23:12"},
- {th:"hiroto",at:100,img:"assets/hiroto/hiroto.jpg",p:"飴、……ありがとう",d:"2019/11/1",tm:"23:47"},
+ {th:"hiroto",flag:"ame19",img:"assets/hiroto/hiroto.jpg",p:"飴、……ありがとう",d:"2019/11/1",tm:"23:47"},
  {th:"hiroto",at:114,img:"assets/hiroto/hiroto.jpg",p:"……明日、発表やな。……寝られへん",d:"2019/10/31",tm:"23:59"},
  {th:"hiroto",at:136,img:"assets/hiroto/hiroto.jpg",p:"……家に帰ってきた。……歌は、やめへん",d:"2019/11/9",tm:"22:41"},
  {th:"hiroto",flag:"ranked",img:"assets/hiroto/hiroto.jpg",p:"……発表の日から、ずっと考えてた。……隣にいてくれて、ありがとう",d:"2019/11/12",tm:"23:20"},
@@ -4039,7 +4069,7 @@ const TALK_MSGS=[
  {th:"cy",flag:"chuang",from:"運営",p:"欢迎来到创造营2021（ようこそ創造営2021へ）。初回評価のリハーサルは明日9時からです。",d:"2021/1/18",tm:"20:15"},
  {th:"cy",flag:"chuang",from:"運営",p:"宿舍公告：熄灯时间为23点（寮の消灯は23時です）。贵重物品请自行保管（貴重品は各自で管理してください）。",d:"2021/1/19",tm:"21:30"},
  {th:"cy",flag:"c21stage",from:"赞多（サンタ）",p:"初舞台、お疲れさまでした！　ダンスのレッスン、希望者は練習室Aに来てください。一緒に踊りましょう",d:"2021/2/20",tm:"22:12"},
- {th:"cy",flag:"ranked21",from:"伯遠（ボーユエン）",p:"ファイナルまで、本当にお疲れさまでした。言葉は違っても、音楽は一つでした。この時間は、一生の宝物です。大家，辛苦了！",d:"2021/4/24",tm:"23:58"},
+ {th:"cy",flag:"ranked21",from:"伯遠（ボーユエン）",p:"ファイナルの舞台まで、共に走れたことを誇りに思います。言葉は違っても、音楽は一つでした。この時間は、一生の宝物です。大家，辛苦了！",d:"2021/4/24",tm:"23:58"},
  {th:"hiroto",flag:"c21practice",img:"assets/hiroto21/hiroto.jpg",p:"今日の練習、ありがとうございました。中国語、もっと頑張ります",d:"2021/2/6",tm:"22:38"},
  {th:"hiroto",flag:"c21stage",img:"assets/hiroto21/hiroto.jpg",p:"……ステージ、見てた。……すごかったな",d:"2021/2/20",tm:"23:05"},
  {th:"hiroto",flag:"c21stage",img:"assets/hiroto21/hiroto.jpg",p:"……袖から見てた。……目、離されへんかった",d:"2021/2/20",tm:"23:58"},
@@ -4053,9 +4083,9 @@ const TALK_MSGS=[
  {th:"hiroto",flag:"ranked21B",cyc:"B",img:"assets/hiroto21/hiroto.jpg",p:"……今度は、泣かんかった。……お前がおったからやと思う",d:"2021/4/25",tm:"0:31"},
  {th:"bp",flag:"boys",from:"運営",p:"スターレベルテストのリハーサルは明日です。Gグループは第2練習室に集合してください。",d:"2023/1/5",tm:"19:40"},
  {th:"bp",flag:"boys",from:"運営",p:"합숙 중 외출은 금지입니다（合宿中の外出は禁止です）。体調不良の場合は、近くのスタッフへ申し出てください。",d:"2023/1/12",tm:"20:05"},
- {th:"bp",flag:"b23stage",from:"ソン・ハンビン",p:"スターレベルテスト、お疲れさまでした。星の数は、今の記録なだけです。ここから一緒に伸びていきましょう。最後まで、みんなで走りましょう！",d:"2023/2/3",tm:"21:48"},
- {th:"bp",flag:"b23battle",from:"ジャン・ハオ",p:"グループバトル、お疲れさまでした。VERY NICEチーム、完成度が高かったです。特にキリングパート、計算された美しさでした",d:"2023/3/5",tm:"22:20"},
- {th:"bp",flag:"ranked23",from:"キム・ジウン",p:"長い合宿、本当にお疲れさまでした。何度挑戦しても折れなかった人たちへ。拍手は、順位より長く残ります",d:"2023/4/7",tm:"23:55"},
+ {th:"bp",flag:"b23stage",from:"ソン・ハンビン",p:"みんな、今日のステージ、見てました。星の数は、今の記録なだけです。ここから一緒に伸びていきましょう。最後まで、みんなで走りましょう！",d:"2023/2/3",tm:"21:48"},
+ {th:"bp",flag:"b23battle",from:"ジャン・ハオ",p:"グループバトルの映像、見返しました。VERY NICEチーム、完成度が高かったです。特にキリングパート、計算された美しさでした",d:"2023/3/5",tm:"22:20"},
+ {th:"bp",flag:"ranked23",from:"キム・ジウン",p:"長い合宿でしたね。何度挑戦しても折れなかった人たちへ。拍手は、順位より長く残ります",d:"2023/4/7",tm:"23:55"},
  {th:"hiroto",flag:"b23stage",img:"assets/hiroto23/hiroto.jpg",p:"……星は2つやった。……でも、やれることはやった",d:"2023/2/3",tm:"22:26"},
  {th:"hiroto",flag:"b23battle",img:"assets/hiroto23/hiroto.jpg",p:"今日の練習、撮ってくれてありがとう。……キリング、決める",d:"2023/3/4",tm:"21:17"},
  {th:"hiroto",flag:"b23fan",img:"assets/hiroto23/hiroto.jpg",p:"ファンカム、伸びてるって聞いた。……誰かが見てくれてるんやな",d:"2023/3/16",tm:"22:08"},
@@ -5189,6 +5219,25 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #bl-body .narr.sys.bl-sep{font-size:14.5px;font-weight:800;letter-spacing:.08em;color:#ffd60a;text-align:center;padding:10px 8px;border-top:1px solid rgba(232,201,106,.35);border-bottom:1px solid rgba(232,201,106,.35);background:linear-gradient(90deg,transparent,rgba(232,201,106,.10),transparent);border-radius:6px}
 #bl-body .bl-item.flash{border-radius:8px;animation:blflash 1.25s ease}
 @keyframes blflash{0%,55%{background:rgba(232,201,106,.22)}100%{background:rgba(232,201,106,0)}}
+</style>
+<style id="v373">
+/* v373: start-over entrances (title + lock). Quiet, secondary styling. */
+#consent button.ttl-reset{background:rgba(255,255,255,.10);color:#f2f0fa;border:1px solid rgba(255,255,255,.35);box-shadow:none;font-size:12.5px;padding:10px 18px;margin-top:10px;backdrop-filter:blur(6px)}
+#lock .lk-reset{position:absolute;top:calc(56px + env(safe-area-inset-top));right:16px;z-index:6;background:rgba(24,24,36,.45);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.88);font-size:11px;padding:6px 12px;border-radius:999px;backdrop-filter:blur(8px);font-family:inherit}
+/* v373: short screens (e.g. 320x640) -- compact the home furniture so the last
+   app row is not clipped against the page/search row. Sizing only. */
+@media (max-height:700px){
+ #home .sb{padding-top:6px}
+ #home .hpage .widget{padding:11px 14px}
+ #home .hpage .widget .w-date{font-size:16.5px}
+ #home #story-banner{padding:9px 12px}
+ #home #story-banner .sb-thumb{width:46px;height:46px}
+ #home #hp1 #apps{margin-top:10px;padding:10px 14px 4px;gap:14px 6px}
+ #home .appicon .ic{width:50px;height:50px}
+ #hpages .hpage{padding-bottom:18px}
+ #home .home-pages{margin-top:6px}
+ #home #dock{margin-top:6px;padding:8px 16px}
+}
 </style>
 <script>
 /* v331: Tinder版(v1073/v1074)から移植した操作感の層。セーブ・数値・本文には触れない */
