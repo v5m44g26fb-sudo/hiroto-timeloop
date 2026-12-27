@@ -7,7 +7,9 @@
 <meta property="og:title" content="1周目にはいなかったファンの件">
 <meta property="og:description" content="ファンだった彼女が2019年にタイムリープし、男装練習生「三浦渚央」として推しと同じ番組に出る——全8結末の周回スマホノベル">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://v5m44g26fb-sudo.github.io/hiroto-timeloop/">
 <meta property="og:image" content="https://v5m44g26fb-sudo.github.io/hiroto-timeloop/assets/og.jpg">
+<link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://v5m44g26fb-sudo.github.io/hiroto-timeloop/assets/og.jpg">
 <style>
@@ -1118,6 +1120,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="tlgProg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27497c"/><stop offset="1" stop-color="#0c1c34"/></linearGradient><linearGradient id="tlgCrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d9a92f"/></linearGradient></defs></svg>
 <div id="phone">
 
 <!-- consent / title -->
@@ -1352,7 +1355,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const VER="v370";
+const VER="v371";
 /* ============ state ============ */
 const DEF={idx:0,maxIdx:0,started:false,consented:false,soundOn:true,
  g:{iwakan:0,bare:0,todoita:0,uta:8,dance:4,ishi:50},
@@ -2732,7 +2735,7 @@ $("#lk-notif").onclick=e=>{e.stopPropagation();seTap(1);if(!S.flags.leaped){rend
 /* ============ home ============ */
 /* v145: app icons rebuilt as full-bleed SVGs in the hiroto-tinder v247 / sakuya-v15 manner (60x60, background layer baked in).
    LINE / Photos / Settings assets are the tinder build's own; the program app is an original in the same manner (gold gradient + crown). */
-const IC_TROPHY='<svg class="icf" viewBox="0 0 60 60" width="100%" height="100%" style="display:block"><defs><linearGradient id="tlgProg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27497c"/><stop offset="1" stop-color="#0c1c34"/></linearGradient><linearGradient id="tlgCrown" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d9a92f"/></linearGradient></defs><rect width="60" height="60" rx="13.5" fill="url(#tlgProg)"/><rect x="1" y="1" width="58" height="58" rx="12.5" fill="none" stroke="rgba(240,205,106,.38)" stroke-width="1.4"/><g fill="url(#tlgCrown)"><circle cx="16" cy="22" r="2.6"/><circle cx="30" cy="17.5" r="2.9"/><circle cx="44" cy="22" r="2.6"/><path d="M14 44 11.5 24.5 23 33l7-11.5L37 33l11.5-8.5L46 44z"/><rect x="14" y="46.8" width="32" height="3.6" rx="1.8"/></g></svg>';
+const IC_TROPHY='<svg class="icf" viewBox="0 0 60 60" width="100%" height="100%" style="display:block"><rect width="60" height="60" rx="13.5" fill="url(#tlgProg)"/><rect x="1" y="1" width="58" height="58" rx="12.5" fill="none" stroke="rgba(240,205,106,.38)" stroke-width="1.4"/><g fill="url(#tlgCrown)"><circle cx="16" cy="22" r="2.6"/><circle cx="30" cy="17.5" r="2.9"/><circle cx="44" cy="22" r="2.6"/><path d="M14 44 11.5 24.5 23 33l7-11.5L37 33l11.5-8.5L46 44z"/><rect x="14" y="46.8" width="32" height="3.6" rx="1.8"/></g></svg>';
 const IC_TALK='<svg class="icf" viewBox="0 0 60 60" width="100%" height="100%" style="display:block"><rect width="60" height="60" rx="13.5" fill="#06c755"/><path d="M30 10.5c10.8 0 19.5 7.1 19.5 15.9S40.8 42.3 30 42.3c-2.4 0-4.7-.4-6.8-1.1L14.5 45.6l1.3-6C13 36.7 10.5 31.9 10.5 26.4 10.5 17.6 19.2 10.5 30 10.5z" fill="#fff"/><text x="30" y="31.4" text-anchor="middle" font-family="\'Helvetica Neue\',Helvetica,Arial,sans-serif" font-size="12.6" font-weight="900" letter-spacing=".2" fill="#06c755">LINE</text></svg>';
 const IC_PHOTO='<svg class="icf" viewBox="0 0 60 60" width="100%" height="100%" style="display:block"><rect width="60" height="60" rx="13.5" fill="#fff"/><g fill-opacity=".55"><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f7c948"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f2994a" transform="rotate(45 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#eb5757" transform="rotate(90 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#bb6bd9" transform="rotate(135 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#2f80ed" transform="rotate(180 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#56ccf2" transform="rotate(225 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#219653" transform="rotate(270 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#6fcf97" transform="rotate(315 30 30)"/></g></svg>';
 const IC_GEAR='<svg class="icf" viewBox="0 0 60 60" width="100%" height="100%" style="display:block"><defs><linearGradient id="tlgSet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f5f7"/><stop offset="1" stop-color="#c6c6cc"/></linearGradient><linearGradient id="tlgGear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63636a"/><stop offset="1" stop-color="#3f3f45"/></linearGradient></defs><rect width="60" height="60" rx="13.5" fill="url(#tlgSet)"/><path fill="url(#tlgGear)" fill-rule="evenodd" d="M26.93 16.14 L27.23 8.98 L32.77 8.98 L33.07 16.14 A14.2 14.2 0 0 1 37.63 18.02 L42.91 13.18 L46.82 17.09 L41.98 22.37 A14.2 14.2 0 0 1 43.86 26.93 L51.02 27.23 L51.02 32.77 L43.86 33.07 A14.2 14.2 0 0 1 41.98 37.63 L46.82 42.91 L42.91 46.82 L37.63 41.98 A14.2 14.2 0 0 1 33.07 43.86 L32.77 51.02 L27.23 51.02 L26.93 43.86 A14.2 14.2 0 0 1 22.37 41.98 L17.09 46.82 L13.18 42.91 L18.02 37.63 A14.2 14.2 0 0 1 16.14 33.07 L8.98 32.77 L8.98 27.23 L16.14 26.93 A14.2 14.2 0 0 1 18.02 22.37 L13.18 17.09 L17.09 13.18 L22.37 18.02 A14.2 14.2 0 0 1 26.93 16.14 Z M23.40 30.00 a6.6 6.6 0 1 0 13.2 0 a6.6 6.6 0 1 0 -13.2 0 Z"/></svg>';
@@ -4405,7 +4408,7 @@ function startBGM(){if(bgmTimer||!sndOn())return;syncStageBgm();bgmTick();}
 function stopBGM(){if(bgmTimer){clearTimeout(bgmTimer);bgmTimer=null;}}
 function sndStart(){acGet();startBGM();}
 /* ============ init ============ */
-{const tv=document.querySelector("#ttl-ver");if(tv)tv.textContent="ver. "+VER;}
+{const tv=document.querySelector("#ttl-ver");if(tv)tv.textContent=VER;}
 {if(S&&(S.idx>0||S.started)&&!S.trueEnd&&!S.normalEnd){const _tt=document.querySelector("#ttl-notif-t");const _tw=document.querySelector("#ttl-notif-when");const _ta=document.querySelector("#ttl-notif-app");try{const _c=chapNow();if(_tt)_tt.innerHTML="つづきがあります ― いまの章は<b>"+esc(_c.title)+"</b>です";if(_tw)_tw.textContent="セーブデータ";if(_ta)_ta.textContent="物語の通知";}catch(e){}}}
 document.addEventListener("pointerdown",function h16(){if(S.consented)sndStart();document.removeEventListener("pointerdown",h16);});
 setTimeout(()=>{const n=document.querySelector("#ttl-notif");if(n)n.classList.add("in");},1100);
