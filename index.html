@@ -894,7 +894,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
 .home-pages i::before{content:"";position:absolute;inset:-9px}
 .home-pages i.on{background:#fff}
 .home-pages .hp-search{margin-left:8px;background:rgba(255,255,255,.28);backdrop-filter:blur(10px);color:#fff;font-size:11px;font-weight:600;border:none;border-radius:12px;padding:6px 12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-family:inherit}
-#dock{position:relative;z-index:2;margin:10px 18px calc(16px + env(safe-area-inset-bottom));background:rgba(28,28,42,.45);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);border-radius:26px;padding:10px 18px;display:flex;justify-content:space-between;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+#dock{position:relative;z-index:2;margin:10px 18px calc(16px + env(safe-area-inset-bottom));background:rgba(28,28,42,.45);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);border-radius:26px;padding:10px 18px;display:flex;justify-content:space-evenly;box-shadow:0 12px 28px rgba(0,0,0,.28)}
 #dock .appicon .bdg{right:-2px}
 #hsearch{position:absolute;inset:0;z-index:30;background:rgba(8,8,16,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:none;flex-direction:column;padding:64px 18px 18px}
 #hsearch.on{display:flex}
@@ -1376,7 +1376,7 @@ button,.appicon,.trow,.rcard,.rankrow,.newsrow,.sttool{-webkit-tap-highlight-col
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const VER="v378";
+const VER="v379";
 /* ============ state ============ */
 const DEF={idx:0,maxIdx:0,started:false,consented:false,soundOn:true,
  g:{iwakan:0,bare:0,todoita:0,uta:8,dance:4,ishi:50},
@@ -4689,7 +4689,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 #ig .ig-prof img{box-shadow:0 0 0 1px rgba(15,20,25,.08),0 6px 16px rgba(15,20,25,.12)}
 #ig .ig-post .ph img{box-shadow:0 0 0 1px rgba(15,20,25,.07)}
 #ig .ig-btns button{border-radius:10px}
-#ig .ig-btns .fol{box-shadow:0 6px 14px rgba(0,149,246,.28)}
+#ig .ig-btns .fol{box-shadow:0 1px 2px rgba(0,0,0,.08)}
 #ig .ig-btns .fol.off{box-shadow:none}
 /* --- TikTok：黒は実物どおり。アバターにリング、カードに上面ヘアラインと階調、再生ボタンをガラスに --- */
 #tiktok .appbar{border-bottom:1px solid rgba(255,255,255,.08)}
@@ -5266,6 +5266,38 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid 
  #home .home-pages{margin-top:6px}
  #home #dock{margin-top:6px;padding:8px 16px}
 }
+</style>
+<style id="v379">
+/* ===== v379: UI deep polish (component-level, from before379 screenshot audit) ===== */
+/* Home: icon labels sat directly on the busy wallpaper and vanished (the X label was
+   unreadable). Real-iOS label shadow + a soft scrim behind the icon grid only. */
+#home .appicon .lb{text-shadow:0 1px 7px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.85),0 0 1px rgba(0,0,0,.9)}
+#home #hp1 #apps{background:linear-gradient(180deg,rgba(6,6,14,0),rgba(6,6,14,.20) 22%,rgba(6,6,14,.26));border-radius:22px}
+/* Lock: the open hint was 11.5px at 75% white on a bright stage photo */
+#lock .lk-hint{font-size:12.5px;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.8);letter-spacing:.06em}
+#lock .lk-notif{box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+/* App headers: sticky bars get a real blur instead of flat white/black */
+#x .appbar,#ig .appbar{backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);background:rgba(255,255,255,.86)}
+#tiktok .appbar{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(0,0,0,.82)}
+#prog .tabs{box-shadow:0 1px 0 rgba(20,20,50,.07),0 6px 14px -8px rgba(20,20,50,.18)}
+/* X: hairlines were too faint to read as a timeline; counts row rhythm */
+#x .post{border-bottom:1px solid rgba(15,20,25,.10)}
+#x .tabs{border-bottom:1px solid rgba(15,20,25,.10)}
+/* IG: profile buttons lose the dated blue glow (base rule also fixed); grid gap matches the app */
+#ig .ig-grid{gap:2.5px}
+#ig .stories figure .ring{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+/* Prog roster: the self card name truncated ("三浦渚央（自…"). Slightly smaller name +
+   tighter sub-line lets the full label fit at 390px without touching text content. */
+.rcard.me .rn{font-size:11.5px;letter-spacing:-.02em}
+/* TikTok grid: view counts collided with burned-in logos on bright thumbs.
+   A bottom scrim on every thumb makes the overlay type legible everywhere. */
+.tt-cell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.52));pointer-events:none}
+.tt-cell .vw,.tt-cell .du{z-index:2;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+/* Story: bottom hint and gauge labels were dim grey on near-black */
+#st-next{color:#b9b9d2}
+#st-next svg path{stroke:#b9b9d2}
+/* Title: fiction disclaimer sat on the photo at low contrast */
+#consent .ttl-notice{background:rgba(13,13,24,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 </style>
 <script>
 /* v331: Tinder版(v1073/v1074)から移植した操作感の層。セーブ・数値・本文には触れない */
