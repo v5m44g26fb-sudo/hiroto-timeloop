@@ -1376,7 +1376,7 @@ button,.appicon,.trow,.rcard,.rankrow,.newsrow,.sttool{-webkit-tap-highlight-col
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const VER="v376";
+const VER="v377";
 /* ============ state ============ */
 const DEF={idx:0,maxIdx:0,started:false,consented:false,soundOn:true,
  g:{iwakan:0,bare:0,todoita:0,uta:8,dance:4,ishi:50},
@@ -2744,7 +2744,7 @@ function bindRestart(id){const b=$(id);if(!b)return;const upd=()=>{b.style.displ
 bindRestart("#consent-reset");bindRestart("#lk-reset");
 function refreshRestart(){_restartUpd.forEach(f=>{try{f();}catch(e){}});}
 function enterLock(){tick();const cur=SCRIPT[Math.min(S.idx,SCRIPT.length-1)];
- {const _lbg=document.querySelector(".lk-bg");if(_lbg){const _ls=S.customWall?bvImg(S.customWall):liteBg(bvImg((S.trueEnd||S.finishedNXDB)?"assets/nao/common/stream.jpg":!S.flags.leaped?"assets/nao/common/audience-back.jpg":S.eraNow==="2021"?"assets/nao/2021/stage.jpg":S.eraNow==="2023"?"assets/nao/2023/stage.jpg":S.eraNow==="nxd"?"assets/nao/2023/nxd-night.jpg":"assets/nao/2019/stage.jpg"));if(_lbg.getAttribute("src")!==_ls)_lbg.src=_ls;}}
+ {const _lbg=document.querySelector(".lk-bg");if(_lbg){const _ls=S.customWall?bvImg(S.customWall):liteBg(bvImg(S.loopBad?"assets/nao/common/room.jpg":(S.trueEnd||S.finishedNXDB)?"assets/nao/common/stream.jpg":!S.flags.leaped?"assets/nao/common/audience-back.jpg":S.eraNow==="2021"?"assets/nao/2021/stage.jpg":S.eraNow==="2023"?"assets/nao/2023/stage.jpg":S.eraNow==="nxd"?"assets/nao/2023/nxd-night.jpg":"assets/nao/2019/stage.jpg"));if(_lbg.getAttribute("src")!==_ls)_lbg.src=_ls;}}
  {const _nw=new Date();$("#lk-date").textContent=(_nw.getMonth()+1)+"月"+_nw.getDate()+"日（"+WD[_nw.getDay()]+"）";}
  $("#lk-era").textContent=S.debutEnd?"IF END ― デビュー":S.trueEnd?"TRUE END ― 現在":S.normalEnd?"END ― 通常現在":S.loopBad?"BAD END ― ループ継続":S.bareEnd?"END ― 秘密バレIF":S.ridatsuEnd?"END ― 離脱した現在":S.finishedNXDB?"大周回B ― 現在編へ":S.finished23B?"大周回B ― NXD期へ":S.finished21B?"大周回B ― 次は2023年":S.flags.known21?"大周回B ― 2021年":S.finishedB?"大周回B ― 2020年へ":S.flags.known?"大周回B ― 2019年":S.flags.bStarted?"大周回B ― 2019年":S.finishedNXDA?"2026年 ― 大周回A 完":S.flags.boys?"2023年 ― 大周回A":S.finished23A?"NXD期 ― 大周回A":S.flags.chuang?"2021年 ― 大周回A":S.finished21A?"幕間 ― 岐路":S.finishedA?"幕間 ― 岐路":(S.flags&&S.flags.leaped?"2019年 ― 大周回A":"0周目 ― 現在");
  $("#lk-notif-t").textContent=S.debutEnd?"デビューしてしまう未来が、記録に残っています。":S.trueEnd?"大周回は終わりました。ここからが本編です。":S.normalEnd?"彼の歌は、今日も続いています。":S.loopBad?"番組アプリから、通知が届いています……また。":S.bareEnd?"その時代の物語は、閉じました。":S.ridatsuEnd?"彼の歌声は、もう流れていません。":S.finishedNXDB?"約束の現在が待っています。フィナーレへ。":S.finished23B?"番組のない日々が、もう一度始まります。最後の岐路が近づいています。":S.finished21B?"三度目の時代が待っています。韓国への準備が始まります。":S.flags.known21?"二人の共同作戦が、中国でも始まります。":S.finishedB?"時間は2020年へ。RBWの日々が、もう一度始まります。":S.flags.known?"彼の記憶が、全部戻りました。二人の作戦会議が始まります。":S.flags.bStarted?"彼女は再び、2019年4月に戻りました。":S.finishedNXDA?"大周回Aが終わりました。物語は、第2の大周回へ。":S.flags.boys?"BOYS PLANETの練習生証が届いています。韓国での合宿が始まります。":S.finished23A?"番組のない日々が始まります。RBWの最終部へ。":S.flags.chuang?"創造営2021の学員証が届いています。中国での合宿が始まります。":S.finished21A?"時間は流れます。彼の帰国後の日々へ。":S.finishedA?"彼は岐路に立っています。幕間が始まります。":(S.flags&&S.flags.leaped?"番組アプリが届いています。合宿が始まります。":"PRODUCE 101 JAPAN の思い出が、通知で届きました。");
@@ -2790,7 +2790,7 @@ const APPS=[
 function chapNow(){let c={title:"0周目プロローグ",sub:"放送の向こう側にいた、ただのファンの時間。"};for(let i=0;i<=Math.min(S.idx,SCRIPT.length-1);i++){if(SCRIPT[i].k==="chap")c=SCRIPT[i];}return c;}
 function renderHome(){
  const c=chapNow();
- const _hb=document.querySelector(".home-bg");if(_hb){const _src=liteBg(bvImg((S.trueEnd||S.finishedNXDB)?"assets/nao/common/stream.jpg":!S.flags.leaped?"assets/nao/common/room.jpg":S.eraNow==="2021"?"assets/nao/2021/stage.jpg":S.eraNow==="2023"?"assets/nao/2023/stage.jpg":S.eraNow==="nxd"?"assets/nao/2023/nxd-night.jpg":"assets/nao/2019/stage.jpg"));if(_hb.getAttribute("src")!==_src)_hb.src=_src;}
+ const _hb=document.querySelector(".home-bg");if(_hb){const _src=liteBg(bvImg(S.loopBad?"assets/nao/common/room.jpg":(S.trueEnd||S.finishedNXDB)?"assets/nao/common/stream.jpg":!S.flags.leaped?"assets/nao/common/room.jpg":S.eraNow==="2021"?"assets/nao/2021/stage.jpg":S.eraNow==="2023"?"assets/nao/2023/stage.jpg":S.eraNow==="nxd"?"assets/nao/2023/nxd-night.jpg":"assets/nao/2019/stage.jpg"));if(_hb.getAttribute("src")!==_src)_hb.src=_src;}
  if(c.era)$("#w-era").textContent=c.era;
  if(c.wdate)$("#w-date").textContent=c.wdate;
  $("#w-cycle").textContent=S.debutEnd?"周回：IF END ― デビュー":S.trueEnd?"周回：TRUE END":S.normalEnd?"周回：END ― 通常現在":S.loopBad?"周回：BAD END ― ループ継続":S.bareEnd?"周回：END ― 秘密バレIF":S.ridatsuEnd?"周回：END ― 離脱した現在":S.finishedNXDB?"周回：大周回B ― 過去編 完":S.finished23B?"周回：大周回B ― NXD期へ":S.finished21B?"周回：大周回B ― 次は2023編":S.flags.known21?"周回：大周回B ― 2021編":S.finishedB?"周回：大周回B ― 2020年へ":S.flags.known?"周回：大周回B ― 2019編":S.flags.bStarted?"周回：大周回B ― 2019編":S.finishedNXDA?"周回：大周回A 完":S.finished23A?"周回：大周回A ― NXD期":S.flags.boys?"周回：大周回A ― 2023編":S.finished21A?"周回：大周回A ― 幕間":S.flags.chuang?"周回：大周回A ― 2021編":S.finishedA?"周回：大周回A ― 幕間":S.flags.leaped?"周回：大周回A ― 2019編":"周回：0周目";
