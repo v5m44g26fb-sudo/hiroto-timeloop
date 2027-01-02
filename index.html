@@ -962,6 +962,25 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
 /* ===== v176: viewer arrow contrast (dark glass + SVG chevrons) ===== */
 #vw-nav #vw-prev,#vw-nav #vw-next{background:rgba(8,8,14,.48);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.25)}
 #vw-nav #vw-prev:active,#vw-nav #vw-next:active{background:rgba(8,8,14,.68)}
+
+/* ===== v376: UI polish (better-ui rules: concentric radii / press .96 150ms / staggered entrances / elevation-only shadows / image outlines / scroll containment) ===== */
+.appbody,#st-body,#his-body,#bl-body,#ltp-body,.pdl-body,.hpage,#ig .scroll,#tiktok .scroll,#tt-feed-scroll,#lk-notes{overscroll-behavior:contain}
+button,.appicon,.trow,.rcard,.rankrow,.newsrow,.sttool{-webkit-tap-highlight-color:transparent}
+.appicon .ic{transition:transform .15s ease}
+.appicon:active .ic{transform:scale(.96)}
+.btn,#st-choices button,.pd-close,.thd-chips button,#prog .tabs button,#settings .tabs button{transition:transform .15s ease,background .15s ease}
+.btn:active,#st-choices button:active,.pd-close:active,.thd-chips button:active{transform:scale(.96)}
+.card,.rankrow,.newsrow,.ledrow,.rcard,.mis-head,.setcard{box-shadow:0 1px 2px rgba(20,20,40,.05),0 8px 20px rgba(20,20,40,.06)}
+#story-banner .sb-thumb{border-radius:8px}
+#ttl-notif .tn-ic{border-radius:8px}
+.rcard .rcimg img,.gal-grid figure img,.pd-hero img,.newsrow img{outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
+@keyframes v376iconIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#home .appicon{animation:v376iconIn .45s cubic-bezier(.22,.8,.32,1) both}
+#home .appicon:nth-child(2){animation-delay:.05s}#home .appicon:nth-child(3){animation-delay:.1s}#home .appicon:nth-child(4){animation-delay:.15s}#home .appicon:nth-child(5){animation-delay:.2s}#home .appicon:nth-child(6){animation-delay:.25s}#home .appicon:nth-child(7){animation-delay:.3s}#home .appicon:nth-child(8){animation-delay:.35s}
+#lock .lk-notif.sub{animation-delay:.12s}
+@media (hover:hover){.appicon:hover .ic{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){#home .appicon{animation:none}}
+
 </style>
 <style>
 /* ==== v193 backlog / story tools ==== */
@@ -1357,7 +1376,7 @@ body{font-family:-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-s
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
-const VER="v375";
+const VER="v376";
 /* ============ state ============ */
 const DEF={idx:0,maxIdx:0,started:false,consented:false,soundOn:true,
  g:{iwakan:0,bare:0,todoita:0,uta:8,dance:4,ishi:50},
